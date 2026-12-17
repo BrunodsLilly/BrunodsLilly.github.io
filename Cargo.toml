@@ -1,0 +1,41 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "adapters/driven/*", "adapters/driving/*", "bootstrap"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace.dependencies]
+domain = { path = "crates/domain" }
+ports = { path = "crates/ports" }
+usecases = { path = "crates/usecases" }
+markdown-files = { path = "adapters/driven/markdown-files" }
+maud-html = { path = "adapters/driven/maud-html" }
+fs-writer = { path = "adapters/driven/fs-writer" }
+fakes = { path = "adapters/driven/fakes" }
+web = { path = "adapters/driving/web" }
+bootstrap = { path = "bootstrap" }
+
+axum = "0.8"
+cargo_metadata = "0.23"
+clap = { version = "4", features = ["derive"] }
+maud = "0.28"
+pulldown-cmark = { version = "0.13", default-features = false, features = ["html"] }
+roxmltree = "0.21"
+serde = { version = "1", features = ["derive"] }
+tempfile = "3"
+thiserror = "2"
+tokio = { version = "1", features = ["net", "rt-multi-thread"] }
+toml = "1"
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.6", features = ["fs"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+dbg_macro = "deny"
+todo = "deny"
+unimplemented = "deny"
