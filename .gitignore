@@ -1,0 +1,5 @@
+/target
+/dist
+/dist.new
+.DS_Store
+.env
