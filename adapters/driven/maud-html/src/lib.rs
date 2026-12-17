@@ -177,7 +177,6 @@ fn article(post: &Post) -> Html {
 fn about(site: &Site) -> Html {
     html! {
         h1 { "About" }
-        p.summary { (site.profile().working_line) }
         (rich(&site.profile().about))
     }
 }
@@ -234,6 +233,17 @@ mod tests {
         let with = draw(content, &Page::Home);
         assert!(with.contains("mailto:me@example.com"));
         assert!(with.contains("https://x.com/me"));
+    }
+
+    #[test]
+    fn the_working_line_is_read_only_on_the_home_page() {
+        let shown = |page| {
+            let html = draw(fakes::content(), page);
+            let (_, body) = html.split_once("<body>").unwrap();
+            body.contains("I build things &amp; test them.")
+        };
+        assert!(shown(&Page::Home));
+        assert!(!shown(&Page::About));
     }
 
     #[test]
