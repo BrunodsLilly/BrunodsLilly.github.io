@@ -12,6 +12,7 @@ The core is written in Rust, with ports and adapters around it, so the AI provid
 ### What broke
 
 - **The first plan was gray and still.** Five of the first seven pictures for the Oz chapter showed nobody. One request for bright colors, lively poses and a character in nearly every picture fixed it, and that is now the default look.
+- **The house came back down.** Six pictures show sun or the ground outside while the house should be up in the cyclone. The plan never said that the house was in the air.
 - **Some pictures get the mood or the details wrong.** Some smile where the text is bleak or tense, and two show a farmhouse and trees where the text says there were none.
 - **The reference sheets were too big to send.** Four of them saved as PNG went over Google's 20 MB limit for a request, so sheets are now saved as JPEG.
 - **Looks still drift a little.** In one test picture, Dorothy's checked collar came out white.
