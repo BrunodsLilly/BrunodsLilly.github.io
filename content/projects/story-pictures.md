@@ -9,6 +9,13 @@ It cuts the text into scenes and draws one picture for each. Every picture is dr
 
 The core is written in Rust, with ports and adapters around it, so the AI provider can be swapped.
 
+### What broke
+
+- **The first plan was gray and still.** Five of the first seven pictures for the Oz chapter showed nobody. One request for bright colors, lively poses and a character in nearly every picture fixed it, and that is now the default look.
+- **Some pictures get the mood or the details wrong.** Some smile where the text is bleak or tense, and two show a farmhouse and trees where the text says there were none.
+- **The reference sheets were too big to send.** Four of them saved as PNG went over Google's 20 MB limit for a request, so sheets are now saved as JPEG.
+- **Looks still drift a little.** In one test picture, Dorothy's checked collar came out white.
+
 ### What it cost
 
 Chapter 1 of *The Wonderful Wizard of Oz*: 1,145 words, 27 pictures, about $2.32 including tests.
