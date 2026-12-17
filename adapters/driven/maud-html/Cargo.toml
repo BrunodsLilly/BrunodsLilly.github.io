@@ -1,0 +1,17 @@
+[package]
+name = "maud-html"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+domain.workspace = true
+maud.workspace = true
+ports.workspace = true
+
+[dev-dependencies]
+fakes.workspace = true
+roxmltree.workspace = true
