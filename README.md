@@ -34,11 +34,9 @@ A project, in `content/projects/`, has `order: 1` in place of the date; the lowe
 
 `site.toml` has the title, the author, the domain and the contact links. Empty ones are left out.
 
-## Going live (manual steps, none done yet)
+## Publishing
 
-1. Create the public repository `brunodslilly.github.io` on GitHub, empty, under the account `brunodslilly`.
-2. In its Settings > Pages, set Source to "GitHub Actions".
-3. Push `main`. Every push to `main` then tests, builds and publishes the site at https://brunodslilly.github.io. If the first run failed because step 2 was not done yet, run it again from the Actions tab.
+The site is live at https://brunodslilly.github.io. Every push to `main` tests, builds and publishes it (Settings > Pages > Source is "GitHub Actions"). The earlier site lives on in the repository `old-portfolio`, at https://brunodslilly.github.io/old-portfolio/.
 
 When the domain is bought:
 
