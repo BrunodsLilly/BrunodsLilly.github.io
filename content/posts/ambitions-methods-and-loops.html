@@ -1,0 +1,102 @@
+---
+title: Ambitions, methods, and what a loop is
+summary: What I'm aiming for, how I work with a team of AI agents, and what I mean by a loop.
+date: 2026-12-17
+---
+<style>
+.lp{--g:#00a86b;--r:#d62839;--a:#f4a259;--n:#8a94a6;--b:#2f7fd0;--soft:rgba(127,127,127,.12);--line:rgba(127,127,127,.35)}
+.lp *{box-sizing:border-box}
+.lp svg{width:100%;height:auto;display:block}
+.lp svg text{fill:currentColor;font-family:inherit}
+.lp .fig{overflow-x:auto}
+.lp .fig.sq svg{max-width:440px;margin:0 auto}
+.lp .flow{list-style:none;padding:0;margin:1em 0 0;display:flex;flex-wrap:wrap;gap:10px 0;align-items:center}
+.lp .flow li{display:flex;align-items:center;font-weight:700;font-size:.85em;line-height:1.2}
+.lp .flow li span{padding:10px 12px;border-radius:10px;border:2px solid currentColor;text-align:center}
+.lp .flow li:not(:last-child)::after{content:"→";padding:0 6px;color:var(--n);font-size:1.2em}
+.lp .flow .ask span{background:var(--b);border-color:var(--b);color:#fff;border-radius:99px}
+.lp .flow .rev span{border:2px dashed var(--n)}
+.lp .flow .yes span{background:var(--a);border-color:var(--a);color:#222}
+.lp .flow .ship span{background:var(--g);border-color:var(--g);color:#fff}
+.lp .flow .log span{border-color:var(--g)}
+.lp .base{margin:14px 0 0;padding:14px;border-radius:12px;background:var(--soft)}
+.lp .base b{display:block;text-align:center;margin-bottom:10px}
+.lp .base div{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.lp .base span{border:1.5px solid currentColor;border-radius:8px;padding:8px;text-align:center;font-weight:700;font-size:.85em}
+.lp .defs{margin-top:1.4em}
+.lp .lede{font-size:1.25em;line-height:1.35;margin:0 0 1.4em}
+.lp h2{margin-top:2.2em}
+.lp .cap{font-size:.92em;opacity:.8;margin:.4em 0 0}
+.lp .amb{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.lp .amb div{border-radius:12px;padding:16px;background:var(--soft);border-top:6px solid var(--g);line-height:1.35}
+.lp .amb div:nth-child(2){border-color:var(--b)}.lp .amb div:nth-child(3){border-color:var(--a)}
+.lp .amb svg{width:44px;margin-bottom:8px}
+.lp .amb b{display:block;font-size:1.1em;margin-bottom:.2em}
+.lp .niche{margin:14px 0 0;padding:14px 16px;border-radius:12px;border:2px dashed var(--line);font-weight:700;text-align:center}
+.lp .defs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.lp .defs div{border:2px solid var(--line);border-radius:12px;padding:14px;line-height:1.35}
+.lp .defs b{display:block;font-size:1.3em}
+.lp .defs i{display:block;font-style:normal;font-weight:700;color:var(--b);margin-bottom:.3em}
+.lp .next{display:block;margin-top:2.2em;padding:16px 18px;border-radius:12px;background:var(--g);color:#fff;font-weight:700;text-decoration:none;font-size:1.1em}
+</style>
+<div class="lp">
+
+<p class="lede">Before I report on any loop, here is what I'm aiming for, how I work, and what I mean by <strong>a loop</strong>.</p>
+
+<h2>Ambitions</h2>
+<div class="amb">
+<div><svg viewBox="0 0 44 44"><rect x="4" y="10" width="36" height="26" rx="4" fill="none" stroke="#00a86b" stroke-width="3"/><path d="M12 22l5 5 10-10" stroke="#00a86b" stroke-width="3" fill="none"/></svg><b>Build tools that solve real problems</b>Small, real, used every week. Built with AI agents.</div>
+<div><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="17" fill="none" stroke="#2f7fd0" stroke-width="3"/><path d="M22 12v10l7 5" stroke="#2f7fd0" stroke-width="3" fill="none"/></svg><b>Show the work</b>What worked, what broke, what it cost. In public.</div>
+<div><svg viewBox="0 0 44 44"><circle cx="14" cy="16" r="6" fill="#f4a259"/><circle cx="30" cy="16" r="6" fill="#f4a259"/><path d="M4 38c2-8 18-8 20 0M20 38c2-8 18-8 20 0" stroke="#f4a259" stroke-width="3" fill="none"/></svg><b>People bring me problems</b>Engineers with hard problems, and the agents to help solve them.</div>
+</div>
+<p class="niche">Niche: making AI trustworthy on messy engineering data. An agent plus a human who knows the domain.</p>
+
+<h2>Methods</h2>
+<ol class="flow" aria-label="How a piece of work moves">
+<li class="ask"><span>I ask</span></li>
+<li><span>Chief of staff routes</span></li>
+<li><span>Lead writes a brief</span></li>
+<li class="rev"><span>Fresh eyes review</span></li>
+<li class="yes"><span>My yes</span></li>
+<li class="ship"><span>Ships</span></li>
+<li class="log"><span>One line in the shared log</span></li>
+</ol>
+<div class="base"><b>Second brain: plain files every agent reads first</b><div><span>Lists: what's due</span><span>Pages: one per project</span><span>Log: one file per day</span></div></div>
+<p class="cap">Agents do every step that can be undone. Anything that edits, spends, merges or publishes waits for my yes.</p>
+
+<h2>What a loop is</h2>
+<div class="fig sq"><svg viewBox="0 0 440 400" role="img" aria-label="A loop is a routine that repeats on a cadence through four steps: measure, act, learn, log. In the middle: one owner, one cadence, one number.">
+<circle cx="220" cy="210" r="88" fill="none" stroke="rgba(127,127,127,.35)" stroke-width="16"/>
+<path d="M220 122A88 88 0 0 1 308 210" fill="none" stroke="#2f7fd0" stroke-width="16"/>
+<path d="M308 210A88 88 0 0 1 220 298" fill="none" stroke="#00a86b" stroke-width="16"/>
+<path d="M220 298A88 88 0 0 1 132 210" fill="none" stroke="#f4a259" stroke-width="16"/>
+<path d="M132 210A88 88 0 0 1 220 122" fill="none" stroke="#8a94a6" stroke-width="16"/>
+<g text-anchor="middle"><text x="220" y="196" font-size="22" font-weight="700">a loop</text><text x="220" y="218" font-size="16">one owner</text><text x="220" y="236" font-size="16">one cadence</text><text x="220" y="254" font-size="16">one number</text></g>
+<g font-size="16" text-anchor="end"><text x="430" y="40" font-size="20" font-weight="700" style="fill:#2f7fd0">1 Measure</text><text x="430" y="62">count what matters</text>
+<text x="430" y="362" font-size="20" font-weight="700" style="fill:#00a86b">2 Act</text><text x="430" y="384">change one thing</text></g>
+<g font-size="16" text-anchor="start"><text x="10" y="362" font-size="20" font-weight="700" style="fill:#f4a259">3 Learn</text><text x="10" y="384">did the number move?</text>
+<text x="10" y="40" font-size="20" font-weight="700" style="fill:#8a94a6">4 Log</text><text x="10" y="62">one line, with the number</text></g>
+</svg></div>
+<p class="cap">A loop that needs me to remember it is just a to-do. A loop that logs no number can't be steered.</p>
+
+<div class="defs">
+<div><i>Lead</i><b>Who</b>An agent that owns one outcome and answers for it.</div>
+<div><i>Loop</i><b>How</b>A routine its lead runs on a schedule to keep the outcome improving.</div>
+<div><i>Project</i><b>Once</b>Work that ends. It needs a lead, not a loop.</div>
+</div>
+
+<h2>Loops inside loops</h2>
+<div class="fig sq"><svg viewBox="0 0 440 400" role="img" aria-label="The flywheel: small loops for apps, brand, opportunity search and reviews sit inside one meta loop that scores them every month and keeps, changes or drops each.">
+<circle cx="220" cy="210" r="175" fill="none" stroke="#2f7fd0" stroke-width="3" stroke-dasharray="10 8"/>
+<text x="220" y="86" text-anchor="middle" font-size="18" font-weight="700" style="fill:#2f7fd0">Meta loop · monthly</text>
+<g font-size="16" text-anchor="middle">
+<circle cx="157" cy="150" r="56" fill="none" stroke="#00a86b" stroke-width="6"/><text x="157" y="147" font-weight="700">Apps</text><text x="157" y="167">weekly</text>
+<circle cx="283" cy="150" r="56" fill="none" stroke="#00a86b" stroke-width="6"/><text x="283" y="147" font-weight="700">Brand</text><text x="283" y="167">weekly</text>
+<circle cx="157" cy="276" r="56" fill="none" stroke="#f4a259" stroke-width="6"/><text x="157" y="273" font-weight="700">Search</text><text x="157" y="293">daily</text>
+<circle cx="283" cy="276" r="56" fill="none" stroke="#8a94a6" stroke-width="6"/><text x="283" y="273" font-weight="700">Reviews</text><text x="283" y="293">daily, Fri</text>
+</g>
+</svg></div>
+<p class="cap">Each month the meta loop scores every small loop: keep, change or drop. Each turn feeds the next: tools become stories, stories bring problems, problems become tools.</p>
+
+<a class="next" href="../one-week-of-agent-loops/">Next: how week one actually went →</a>
+</div>

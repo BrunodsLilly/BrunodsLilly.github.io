@@ -15,6 +15,7 @@ A static site built by a Rust core with ports and adapters. The brief is in `doc
 - No trackers, no analytics, and no JavaScript needed to read a page. Raw HTML in Markdown is escaped, in `markdown-files`. Posts named `NAME.html` pass HTML through as written, but `markdown-files` refuses scripts, frames and `on...=` handlers in them.
 - Every page works on a phone, and in light and dark.
 - Do not invent results, costs or failures for a project: ask Bruno.
+- Every content change (anything in `content/`) follows the illustrate-first skill in `.claude/skills/illustrate-first/SKILL.md`: figures first, few words.
 
 ## Working here
 - Before every commit: `cargo fmt --all`, `cargo clippy --workspace --all-targets -- -D warnings`, `cargo test --workspace`.
