@@ -35,7 +35,7 @@ date: 2026-12-18
 .wk .end{font-size:1.15em;border-top:2px solid var(--line);padding-top:1em;margin-top:2em}
 @media (prefers-color-scheme:dark){.wk{--b:#6cb4ee}}
 .wk .fig{overflow-x:auto;margin:0 0 .4em}
-@media (max-width:600px){.wk .fig.wide svg{min-width:640px}}
+@media (max-width:600px){.wk .fig.wide svg{min-width:640px}.wk .fig.wheel svg{min-width:560px}}
 </style>
 <div class="wk">
 
@@ -74,9 +74,9 @@ date: 2026-12-18
 <p class="cap">Solid boxes are standing agents. Dashed boxes are short-lived helpers that do one job and end.</p>
 
 <h2>The flywheel I drew</h2>
-<div class="fig"><svg viewBox="0 0 720 460" role="img" aria-label="A flywheel of six steps: notice a real problem, build a small tool with agents, use it and measure, show the work, people bring problems, lessons flow back. A meta loop around it scores every loop.">
+<div class="fig wheel"><svg viewBox="0 -30 720 500" role="img" aria-label="A flywheel of six steps: notice a real problem, build a small tool with agents, use it and measure, show the work, people bring problems, lessons flow back. A meta loop around it scores every loop.">
 <circle cx="360" cy="230" r="205" fill="none" stroke="#0b4f8a" stroke-width="3" stroke-dasharray="10 8"/>
-<text x="360" y="18" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--b)">META LOOP · scores every loop each month</text>
+<text x="360" y="-12" text-anchor="middle" font-size="14" font-weight="700" style="fill:var(--b)">META LOOP · scores every loop each month</text>
 <circle cx="360" cy="230" r="150" fill="none" stroke="#8a94a6" stroke-width="16" opacity=".25"/>
 <path d="M360 80 A150 150 0 0 1 490 155" fill="none" stroke="#00a86b" stroke-width="16"/>
 <path d="M490 155 A150 150 0 0 1 490 305" fill="none" stroke="#00a86b" stroke-width="16"/>
@@ -86,10 +86,10 @@ date: 2026-12-18
 <path d="M230 155 A150 150 0 0 1 360 80" fill="none" stroke="#8a94a6" stroke-width="16"/>
 <g font-size="14" font-weight="700" text-anchor="middle">
 <text x="360" y="215" font-size="22">One wheel</text><text x="360" y="242" font-size="14" font-weight="400">each turn makes the next easier</text>
-<circle cx="360" cy="80" r="26" fill="#0b4f8a"/><text x="360" y="86" style="fill:#fff">1</text><text x="360" y="44">Notice a real problem</text>
+<circle cx="360" cy="80" r="26" fill="#0b4f8a"/><text x="360" y="86" style="fill:#fff">1</text><text x="360" y="12">Notice a real problem</text>
 <circle cx="490" cy="155" r="26" fill="#0b4f8a"/><text x="490" y="161" style="fill:#fff">2</text><text x="615" y="150">Build a small tool</text><text x="615" y="168">with agents</text>
 <circle cx="490" cy="305" r="26" fill="#0b4f8a"/><text x="490" y="311" style="fill:#fff">3</text><text x="615" y="300">Use it and</text><text x="615" y="318">measure</text>
-<circle cx="360" cy="380" r="26" fill="#0b4f8a"/><text x="360" y="386" style="fill:#fff">4</text><text x="360" y="430">Show the work: what worked, broke, cost</text>
+<circle cx="360" cy="380" r="26" fill="#0b4f8a"/><text x="360" y="386" style="fill:#fff">4</text><text x="360" y="460">Show the work: what worked, broke, cost</text>
 <circle cx="230" cy="305" r="26" fill="#0b4f8a"/><text x="230" y="311" style="fill:#fff">5</text><text x="105" y="300">People bring</text><text x="105" y="318">me problems</text>
 <circle cx="230" cy="155" r="26" fill="#0b4f8a"/><text x="230" y="161" style="fill:#fff">6</text><text x="105" y="150">Lessons flow</text><text x="105" y="168">back</text>
 </g>
