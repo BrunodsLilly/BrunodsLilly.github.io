@@ -3,6 +3,8 @@ title: Story pictures
 summary: An app that turns the text a parent reads aloud into a printed picture booklet, so a toddler can follow along in books with few pictures.
 order: 1
 ---
+See [the example books](https://brunodslilly.github.io/story-pictures/), the first chapter of *The Wonderful Wizard of Oz* and *A Chair for the Dragon*, or read [the code](https://github.com/BrunodsLilly/story-pictures).
+
 ### How it works
 
 It cuts the text into scenes and draws one picture for each. Every picture is drawn from approved character sheets, never from the previous picture.
