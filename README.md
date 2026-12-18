@@ -29,7 +29,7 @@ The text, in Markdown.
 A project, in `content/projects/`, has `order: 1` in place of the date; the lowest comes first. Start its headings at `###`. `content/about.md` has the `working_line` and the text of the About page.
 
 - This repository is public, so drafts stay out of it. `draft: true` makes `check`, `build` and `serve` refuse, but anything that was ever pushed can be read. Write drafts somewhere else.
-- Raw HTML in Markdown is shown as text.
+- Raw HTML in Markdown is shown as text. For a post drawn in HTML (inline SVG, a `<style>` block), name it `NAME.html`: the same front matter, then HTML that goes to the page as written. Scripts, frames and `on...=` handlers are refused.
 - Pictures are not supported yet.
 
 `site.toml` has the title, the author, the domain and the contact links. Empty ones are left out.

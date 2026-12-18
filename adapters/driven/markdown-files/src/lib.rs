@@ -1,15 +1,19 @@
 //! Reads the site from a folder: `site.toml`, and Markdown with front matter in
-//! `content/about.md`, `content/projects/` and `content/posts/`.
+//! `content/about.md`, `content/projects/` and `content/posts/`. A post may also
+//! be `NAME.html`: front matter, then HTML that goes to the page as written.
 
 mod front;
 mod markdown;
+mod raw;
 
 use std::{
     fs, io,
     path::{Path, PathBuf},
 };
 
-use domain::{Content, Domain, Email, Post, Problem, Profile, Project, SiteConfig, Slug, XHandle};
+use domain::{
+    Content, Domain, Email, Post, Problem, Profile, Project, RichText, SiteConfig, Slug, XHandle,
+};
 use ports::driven::{ContentSource, SourceError};
 use serde::Deserialize;
 
@@ -47,7 +51,7 @@ impl ContentSource for MarkdownFiles {
         about.finish(&mut problems);
 
         let mut projects = Vec::new();
-        for (path, slug) in self.pieces(PROJECTS, &mut problems)? {
+        for (path, slug) in self.pieces(PROJECTS, &[".md"], &mut problems)? {
             let text = self.read(&path)?;
             let mut front = Front::read(&path, &text);
             projects.push(Project {
@@ -62,12 +66,19 @@ impl ContentSource for MarkdownFiles {
         }
 
         let mut posts = Vec::new();
-        for (path, slug) in self.pieces(POSTS, &mut problems)? {
+        for (path, slug) in self.pieces(POSTS, &[".md", ".html"], &mut problems)? {
             let text = self.read(&path)?;
             let mut front = Front::read(&path, &text);
             let (title, summary) = (front.text("title"), front.text("summary"));
             let (date, draft) = (front.date("date"), front.draft());
-            let body = markdown::to_html(front.body());
+            let body = if path.ends_with(".html") {
+                raw::to_html(front.body()).unwrap_or_else(|e| {
+                    problems.push(problem(&path, e));
+                    RichText(String::new())
+                })
+            } else {
+                markdown::to_html(front.body())
+            };
             front.finish(&mut problems);
             if let Some(date) = date {
                 posts.push(Post {
@@ -109,17 +120,20 @@ impl MarkdownFiles {
         Ok(())
     }
 
-    /// The Markdown files in a folder, each with the slug its name gives.
+    /// The files in a folder with one of these endings, each with the slug its
+    /// name gives.
     fn pieces(
         &self,
         folder: &str,
+        endings: &[&str],
         problems: &mut Vec<Problem>,
     ) -> Result<Vec<(String, Slug)>, SourceError> {
         let mut pieces = Vec::new();
         for path in self.list(folder)? {
             let name = path.strip_prefix(folder).unwrap_or(&path);
             let name = name.trim_start_matches('/');
-            match name.strip_suffix(".md").map(Slug::parse) {
+            let stem = endings.iter().find_map(|end| name.strip_suffix(end));
+            match stem.map(Slug::parse) {
                 Some(Ok(slug)) if self.root.join(&path).is_file() => pieces.push((path, slug)),
                 Some(Err(e)) => problems.push(problem(path, e)),
                 _ => problems.push(misplaced(path)),
@@ -163,7 +177,7 @@ fn problem(place: impl Into<String>, reason: impl ToString) -> Problem {
 fn misplaced(path: String) -> Problem {
     problem(
         path,
-        "does not belong here: content is about.md, projects/NAME.md and posts/NAME.md",
+        "does not belong here: content is about.md, projects/NAME.md and posts/NAME.md or NAME.html",
     )
 }
 
@@ -294,6 +308,33 @@ mod tests {
             assert_eq!(hits, 1, "{expected} in {found:#?}");
         }
         assert_eq!(found.len(), 8);
+    }
+
+    #[test]
+    fn an_html_post_goes_to_the_page_as_written() {
+        let body = "<style>.a{}</style>\n<svg viewBox=\"0 0 1 1\"><text>Hi</text></svg>\n";
+        let post = format!("---\ntitle: One\nsummary: Two\ndate: 2026-12-17\n---\n{body}");
+        let content = load(&[("content/posts/one.html", &post)]).unwrap();
+        assert_eq!(content.posts[0].slug.to_string(), "one");
+        assert_eq!(content.posts[0].body.0, body);
+    }
+
+    #[test]
+    fn an_html_post_may_not_run_code() {
+        let post =
+            "---\ntitle: One\nsummary: Two\ndate: 2026-12-17\n---\n<p onclick=\"x()\">Hi</p>\n";
+        let found = problems(&[("content/posts/one.html", post)]);
+        assert_eq!(found.len(), 1, "{found:#?}");
+        assert!(
+            found[0].starts_with("content/posts/one.html: "),
+            "{found:#?}"
+        );
+    }
+
+    #[test]
+    fn html_is_for_posts_only() {
+        let found = problems(&[("content/projects/thing.html", POST)]);
+        assert!(found[0].starts_with("content/projects/thing.html: does not belong here"));
     }
 
     #[test]

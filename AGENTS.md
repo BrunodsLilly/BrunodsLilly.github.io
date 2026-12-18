@@ -12,7 +12,7 @@ A static site built by a Rust core with ports and adapters. The brief is in `doc
 ## Rules that must hold
 - This repository is public. No code, data or stories from Bruno's employer, and no personal details beyond career.
 - Drafts never get in. `domain::Site` refuses them, so `check`, `build` and `serve` all do.
-- No trackers, no analytics, and no JavaScript needed to read a page. Raw HTML in Markdown is escaped, in `markdown-files`.
+- No trackers, no analytics, and no JavaScript needed to read a page. Raw HTML in Markdown is escaped, in `markdown-files`. Posts named `NAME.html` pass HTML through as written, but `markdown-files` refuses scripts, frames and `on...=` handlers in them.
 - Every page works on a phone, and in light and dark.
 - Do not invent results, costs or failures for a project: ask Bruno.
 
